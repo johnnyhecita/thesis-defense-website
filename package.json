@@ -1,0 +1,16 @@
+{
+  "name": "thesis-defense-website-gemini-netlify",
+  "version": "1.0.0",
+  "description": "Netlify-ready thesis defense website with Gemini API backend through Netlify Functions.",
+  "scripts": {
+    "build": "echo \"No build needed. Static files are in public/.\"",
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@google/genai": "latest",
+    "pdf-parse": "1.1.1"
+  },
+  "devDependencies": {
+    "netlify-cli": "latest"
+  }
+}

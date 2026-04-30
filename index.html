@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thesis Defense Guide | Sharding-Based Distributed Object Storage</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero" id="top">
+    <nav class="topbar">
+      <a class="brand" href="#top">DefenseGuide</a>
+      <div class="top-actions">
+        <a href="#chat" class="ghost-btn">Ask the PDF</a>
+        <button id="printBtn" class="ghost-btn" type="button">Print/Save PDF</button>
+      </div>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Chapter 1 + Chapter 3 Defense Preparation Website</p>
+        <h1>Design and Development of a Sharding-Based Distributed Object Storage System with Client-Side Obfuscation</h1>
+        <p class="lead">A detailed, defense-ready explanation of your objectives, scope and delimitations, methodology, design choices, constraints, trade-offs, requirements, adversary model, simulation setup, and possible panel questions.</p>
+        <div class="hero-buttons">
+          <a class="primary-btn" href="#quick-defense">Start Defense Walkthrough</a>
+          <a class="secondary-btn" href="#possible-holes">Review Possible Holes</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h2>Defense Core Message</h2>
+        <p>Your study is not trying to invent a new encryption algorithm. It is designing and evaluating a prototype storage architecture where data is protected before it leaves the client, divided into shards, mixed with dummy shards, shuffled, encrypted per shard, and distributed across four WAN-connected nodes.</p>
+        <p class="note">Chapter 2 is intentionally not explained here, based on your instruction.</p>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar section-shell">
+      <div>
+        <h2>Study Map</h2>
+        <p>Use this as your reviewer, script, and defense Q&A bank.</p>
+      </div>
+      <label class="search-box">
+        <span>Search topics</span>
+        <input id="sectionSearch" type="search" placeholder="Example: design constraint, adversary, BFRT" />
+      </label>
+    </section>
+
+    <section id="navPanel" class="nav-panel section-shell"></section>
+    <section id="contentSections" class="content-stack"></section>
+
+    <section id="metric-calculator" class="section-shell calculator-section">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive Tool</p>
+        <h2>Security Metric Calculator</h2>
+        <p>This helps you understand how the evaluation metrics behave during defense. It is not a replacement for your actual simulation results; it is a learning and explanation tool.</p>
+      </div>
+      <div class="calc-grid">
+        <form id="metricForm" class="calc-form">
+          <label>Total accessible shards, t<input id="calcT" type="number" min="1" value="12" /></label>
+          <label>Real shards needed, r<input id="calcR" type="number" min="1" value="8" /></label>
+          <label>Attack rate, R attempts/sec<input id="calcRate" type="number" min="1" value="1000" /></label>
+          <button class="primary-btn" type="submit">Calculate</button>
+        </form>
+        <div id="calcOutput" class="calc-output"></div>
+      </div>
+      <div class="qa-block">
+        <h3>Calculator Q&A</h3>
+        <details open>
+          <summary>What should I say if the panel asks why these metrics matter?</summary>
+          <p>Say that the metrics translate security into measurable attack difficulty. C measures how many shard selections an attacker may try, F measures how many possible orderings exist, BFRT converts that search space into time, and S adds the probability problem created by per-shard encryption.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="chat" class="section-shell chat-section">
+      <div class="section-heading">
+        <p class="eyebrow">Backend-Connected Gemini AI Integration</p>
+        <h2>Ask Questions About the Uploaded Thesis PDF</h2>
+        <p>The backend already includes the proposal PDF in <code>data/thesis-proposal.pdf</code>. The frontend sends your question to <code>/api/chat</code>, and the backend searches the PDF before answering. Add your Gemini API key in <code>.env</code> for full AI answers.</p>
+      </div>
+      <div class="status-row">
+        <button id="checkBackend" class="secondary-btn" type="button">Check Backend Connection</button>
+        <span id="backendStatus" class="status-pill">Not checked</span>
+      </div>
+      <div class="chat-box">
+        <div id="chatMessages" class="chat-messages">
+          <div class="bot-message message">Try asking: “Why is Design 3 the best choice?” or “What are possible holes in the adversary model?”</div>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <textarea id="chatInput" rows="3" placeholder="Ask about your thesis proposal..."></textarea>
+          <button class="primary-btn" type="submit">Ask</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Prepared for thesis defense review. Keep your actual defense aligned with your approved proposal, simulation results, and adviser recommendations.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
